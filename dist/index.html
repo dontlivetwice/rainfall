@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<title>Rainfall · Rain history</title>
+<link rel="icon" href="drop.svg?v=cobalt1">
+<link rel="stylesheet" href="style.css?v=weather1">
+<script type="module" src="app.js?v=weather1"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="radio" viewBox="0 0 24 24"><circle cx="12" cy="10" r="2"/><path d="m9 22 3-10 3 10M8 6a5.6 5.6 0 0 0 0 8m8-8a5.6 5.6 0 0 1 0 8M5 3a10 10 0 0 0 0 14M19 3a10 10 0 0 1 0 14"/></symbol>
+<symbol id="rain" viewBox="0 0 24 24"><path d="M5 15a4.8 4.8 0 0 1 .6-9.3A6.9 6.9 0 0 1 18 8a4 4 0 0 1 1 7M9.5 13 8 16m6-3-1.5 3m4.5 1-1.5 3M10 19l-1.5 3"/></symbol>
+<symbol id="water" viewBox="0 0 24 24"><path d="M18 11a6 6 0 0 1-12 0c0-3 6-10 6-10s6 7 6 10Z"/><path d="M2 20c4-2.5 6 3 10 1s6-2 10 0"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M3 20v-5m6 5V8m6 12V3m6 17v-9" stroke-width="3.3"/></symbol>
+<symbol id="peak" viewBox="0 0 24 24"><path d="m2 18 7-7 4 4 9-10m-7 0h7v7"/></symbol>
+<symbol id="avg" viewBox="0 0 24 24"><path d="M2 12h4l4-9 4 18 4-9h4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+  <div class="brand"><img src="drop.svg?v=cobalt1" alt="">Rainfall</div>
+  <div class="place">
+    <svg aria-hidden="true"><use href="#pin"/></svg><span id="name">Oakland, CA</span>
+    <div class="temperatures"><strong id="temperature" title="Outdoor temperature">—</strong> · Feels like <span id="feelsLike">—</span></div>
+  </div>
+  <span id="status" class="sample">Sample data</span>
+  <div class="segment units" role="group" aria-label="Rain and temperature units"><button aria-pressed="true" data-unit="mm" title="Millimeters and Celsius">mm</button><button data-unit="in" title="Inches and Fahrenheit" aria-pressed="false">in</button></div>
+  <button class="connect" id="open"><svg><use href="#radio"/></svg><span id="action">Connect station</span></button>
+</header>
+<main>
+<p role="status" id="alert" hidden></p>
+<section class="panel primary">
+  <div class="top">
+    <h1><svg><use href="#rain"/></svg>Rain intensity</h1>
+    <div class="segment range" role="group" aria-label="Time range">
+      <button aria-pressed="true" data-hours="1">1H</button><button aria-pressed="false" data-hours="3">3H</button><button aria-pressed="false" data-hours="6">6H</button><button aria-pressed="false" data-hours="12">12H</button><button aria-pressed="false" data-hours="24">24H</button>
+      <button aria-pressed="false" data-hours="72">3D</button><button aria-pressed="false" data-hours="168">7D</button><button aria-pressed="false" data-hours="720">30D</button>
+    </div>
+  </div>
+  <div class="readings">
+    <div class="current"><div class="number" id="current"></div><span id="condition"></span></div>
+    <span id="interval"></span>
+  </div>
+  <p id="progress" role="status" hidden></p>
+  <div id="intensity" class="chart" aria-label="Rain intensity timeline"></div>
+  <div class="stats">
+    <div><svg><use href="#peak"/></svg><span>Peak rate</span><strong id="peakRate"></strong></div>
+    <div><svg><use href="#avg"/></svg><span>Average rate</span><strong id="average"></strong></div>
+    <div><svg><use href="#water"/></svg><span>Total rainfall</span><strong id="rainTotal"></strong></div>
+  </div>
+</section>
+<div class="lower">
+<section class="panel">
+  <div class="top"><h2><svg><use href="#water"/></svg>Accumulation</h2><span id="period">Past hour</span></div>
+  <div class="number" id="total"></div>
+  <div id="accumulated" class="chart" aria-label="Accumulated rainfall timeline"></div>
+</section>
+<section class="panel totals">
+  <div class="top"><h2><svg><use href="#bars"/></svg>Rainfall totals</h2><span id="asOf"></span></div>
+  <dl id="totals">
+    <div class="storm"><dt><svg><use href="#rain"/></svg>Current storm</dt><dd id="storm"></dd></div>
+    <div><dt>Today</dt><dd id="today"></dd></div>
+    <div><dt>Yesterday</dt><dd id="yesterday"></dd></div>
+    <div><dt>Last 7 days</dt><dd id="week"></dd></div>
+    <div><dt>This month</dt><dd id="month"></dd></div>
+    <div><dt>This year</dt><dd id="year"></dd></div>
+    <div class="lifetime"><dt>Lifetime total <small>Since last factory reset</small></dt><dd id="lifetime"></dd></div>
+  </dl>
+</section>
+</div>
+</main>
+<footer><span id="stamp"></span><button id="csv"><svg><use href="#down"/></svg>Export CSV</button></footer>
+</div>
+<dialog id="settings" aria-labelledby="title">
+  <div class="top"><h2 id="title"><svg><use href="#radio"/></svg>Ambient Weather</h2><button id="closeBtn" aria-label="Close settings"><svg><use href="#close"/></svg></button></div>
+  <form id="form" autocomplete="off" method="dialog">
+    <p>Find both keys in your <a target="_blank" rel="noreferrer" href="https://ambientweather.net/account">Ambient Weather account</a>. Create an application key for Rainfall if you need one.</p>
+    <label>API key<input type="password" id="apiKey" required autocomplete="off" maxlength="512"></label>
+    <label>Application key<input type="password" id="applicationKey" required autocomplete="off" maxlength="512"></label>
+    <label class="check"><input id="save" type="checkbox">Remember keys on this device</label>
+    <small id="privacy"></small>
+    <button class="submit">Connect station</button>
+  </form>
+  <div id="manage" hidden>
+    <p id="connectedName"></p>
+    <label id="choose">Rain gauge<select id="station"></select></label>
+    <p id="keyStatus"></p>
+    <button id="refresh" class="submit">Refresh readings</button>
+    <button id="disconnect">Disconnect and clear local data</button>
+  </div>
+  <p id="feedback" role="status"></p>
+  <small>The current rate refreshes every 20 seconds. Charts show completed five-minute intervals. Gaps indicate missing data.</small>
+</dialog>
+<noscript>Enable JavaScript to view the rain charts.</noscript>
+</body></html>
